@@ -1,185 +1,251 @@
-# Ashkan Nabz — v4.5.0
+# Ashkan Nabz — Digital Publishing Platform
 
-**اشکان نبض** یک پلتفرم مجله دیجیتال با هویت دوزبانه برند Ashkan Nabz است؛ رابط کاربری با React + Vite و Backend با ASP.NET Core 8 Web API و SQL Server ساخته شده است.
+<p align="center">
+  <strong>A Modern, Bilingual Digital Publishing & Content Management Platform</strong>
+</p>
 
-## نسخه 4.5.0 — پیوست‌های امن، ایمیل خودکار و خروجی گزارش
+<p align="center">
+  React · ASP.NET Core 8 · C# · SQL Server · REST API
+</p>
 
-- پیوست امن تیکت‌ها با محدودیت ۱۰ مگابایت و فرمت‌های PDF، PNG، JPG، TXT، DOCX و XLSX.
-- ذخیره فایل‌ها خارج از `wwwroot` و دانلود فقط از مسیر احراز هویت‌شده مالک تیکت یا مدیر پشتیبانی.
-- صف ایمیل تراکنشی برای تیکت جدید، پاسخ مشتری، پاسخ پشتیبانی و دعوت سازمانی با retry نمایی.
-- خروجی CSV سازگار با Excel برای گزارش سازمانی.
-- ارتقای دیتابیس: `backend/sql/upgrade-v4.5.sql`.
-- مسیرهای جدید: `POST /api/support/tickets/{id}/attachments`، دانلود پیوست مالک/ادمین، `GET /api/organization/analytics/export.csv` و `GET /api/organization/invoices/{id}/pdf`.
-- تولید PDF واقعی فاکتور در سمت سرور با Chromium headless و فونت‌های Noto Arabic؛ صفحه چاپ مرورگر نیز حفظ شده است.
+<p align="center">
+  <em>Engineering a scalable foundation for modern digital publishing, subscriptions, and organization-based content services.</em>
+</p>
 
-## ارتقا از نسخه 4.4.0 به 4.5.0
+---
 
-1. از `NabzDb` و فایل‌های پیوست پشتیبان تهیه کن.
-2. `backend/sql/upgrade-v4.5.sql` را در SQL Server Management Studio اجرا کن.
-3. متغیرهای SMTP و `EMAIL_SUPPORT_ADDRESS` را تنظیم کن؛ `NABZ_PUBLIC_ORIGIN` باید آدرس عمومی فرانت‌اند باشد.
-4. Backend و Frontend را هم‌زمان به‌روزرسانی کن.
-5. در Docker volume جدید `nabz_support_attachments` را هم در برنامه پشتیبان‌گیری قرار بده.
+## Overview
 
-## ارتقا از نسخه 4.1.0 به 4.2.0
+**Ashkan Nabz** is a full-stack digital publishing platform designed to bring content management, subscription services, reader engagement, and organizational collaboration together in one application.
 
-1. از دیتابیس `NabzDb` نسخه پشتیبان کامل تهیه کن.
-2. فایل `backend/sql/upgrade-v4.2.sql` را در SQL Server Management Studio اجرا کن.
-3. نسخه API و Frontend را هم‌زمان به‌روزرسانی کن؛ صف پردازش پس‌زمینه داخل فرایند API اجرا می‌شود.
-4. تنظیمات SMTP و `Email:PublicApiBaseUrl` با HTTPS را بررسی کن. ارسال کمپین اکنون در صف قرار می‌گیرد و وضعیت آن در `/admin/operations` قابل مشاهده است.
-5. برای کلاینت موبایل از مسیرهای احراز هویت‌شده `/api/v1/mobile/me` و `/api/v1/mobile/notifications` استفاده کن.
-6. سلامت آماده‌به‌کاری API از `/api/health/ready` قابل بررسی است.
+The project combines a modern React frontend with an ASP.NET Core 8 Web API and SQL Server backend. Its architecture is designed to support bilingual experiences, modular business capabilities, role-based access, and maintainable application development.
 
-یادآوری انقضای اشتراک صرفاً اعلان درون‌برنامه‌ای ایجاد می‌کند؛ برداشت خودکار دوره‌ای انجام نمی‌شود. ارسال ایمیل best-effort است و SMTP تضمین دقیقاً یک‌بار ارسال را در صورت قطع فرایند پس از پذیرش ایمیل توسط سرور SMTP فراهم نمی‌کند.
+Beyond traditional content publishing, Ashkan Nabz includes subscription workflows, organization workspaces, customer support operations, and administrative tools.
 
-## امکانات پایه نسخه 4.1.0
+## Key Features
 
-- مدیریت محتوا، تحریریه، نقش‌ها، صفحات ثابت، منوها، تبلیغات و رسانه
-- حساب مخاطب، دنبال‌کردن نویسندگان و موضوعات، اعلان‌ها و پیشنهاد محتوا
-- اشتراک شخصی، خانوادگی (۵ صندلی شامل مالک) و سازمانی (۲۰ صندلی شامل مالک)
-- پرداخت زرین‌پال با تأیید سمت سرور و شارژ کیف پول
-- دفترکل کیف پول با تراکنش‌های append-only و پرداخت سفارش اشتراک از موجودی
-- کد دعوت و پاداش پس از اولین خرید موفق دعوت‌شده
-- کد تخفیف، وفاداری، نظرسنجی و دستیار هوشمند مقالات
-- کمپین ایمیلی Plain Text با لینک اختصاصی لغو عضویت
-- گزارش مالی، تراکنش‌های کیف پول و ثبت اعتبار بازپرداخت به کیف پول
+### Publishing & Content Management
+- Digital stories and article management
+- Category-based content organization
+- Reader-facing publishing experience
+- Premium content access based on subscription entitlements
+- Administrative content management
 
-## ارتقا از نسخه 4.0.0
+### User & Subscription Management
+- User authentication and authorization
+- Subscription plans and entitlement checks
+- Subscription group and organization membership
+- Role-aware access to organization features
+- Subscription and account dashboards
 
-1. از دیتابیس `NabzDb` نسخه پشتیبان تهیه کن.
-2. برنامه را با کد نسخه جدید جایگزین کن.
-3. فایل `backend/sql/upgrade-v4.1.sql` را یک‌بار در SQL Server Management Studio اجرا کن. این اسکریپت ستون‌ها و جدول‌های جدید، توکن لغو خبرنامه و Trigger محافظ دفترکل را اضافه می‌کند.
-4. مقادیر Secret و قیمت طرح‌ها را در `.env` یا Secret Store تنظیم کن.
-5. Backend و Frontend را مجدداً اجرا کن.
+### Organization Workspace
+- Organization member management
+- Owner, Manager, and Member roles
+- Secure, expiring invitation links
+- Invitation acceptance with account email verification
+- Organization invoice records
+- Member capacity visibility
 
-برای ارتقا از نسخه‌های قدیمی‌تر از 4.0.0، ابتدا اسکریپت‌های ارتقای نسخه‌های قبلی را به ترتیب اجرا کن؛ از روی نسخه‌های قدیمی مستقیماً به v4.1.0 نپر.
+### Customer Support
+- Support ticket workflows
+- Customer and support-agent conversations
+- Ticket status management
+- File attachment support with controlled access
+- Email notification workflows
 
-## اجرای توسعه‌ای
+### Administration & Operations
+- Administrative dashboards
+- Comment moderation
+- Newsletter subscriber management
+- Organization and subscription operations
+- Background processing workflows
+- Health and readiness endpoints
+- Correlation IDs for request tracing
 
-Backend:
+### API & Integration
+- ASP.NET Core REST API
+- Versioned mobile API endpoints
+- Paginated story endpoints
+- Category, profile, notification, and subscription endpoints
+- Swagger/OpenAPI support
 
-```powershell
-cd backend/src
-dotnet restore Nabz.sln
-dotnet build Nabz.sln
-dotnet test Nabz.sln
-dotnet run --project Nabz.Api/Nabz.Api.csproj
+## Technology Stack
+
+| Area | Technology |
+|---|---|
+| Frontend | React |
+| Build Tool | Vite |
+| Backend | ASP.NET Core 8 Web API |
+| Language | C# |
+| Database | Microsoft SQL Server |
+| API Style | REST |
+| Authentication | JWT-based authentication |
+| Background Processing | Hosted services and persistent job workflows |
+| Containerization | Docker support |
+| API Documentation | Swagger / OpenAPI |
+
+## Architecture
+
+The application follows a client-server architecture:
+
+```text
+┌─────────────────────────────────────┐
+│          React Web Application      │
+│       UI · Routing · API Client     │
+└──────────────────┬──────────────────┘
+                   │ HTTP / REST
+                   ▼
+┌─────────────────────────────────────┐
+│        ASP.NET Core 8 Web API       │
+│                                     │
+│ Authentication · Authorization     │
+│ Publishing · Subscriptions          │
+│ Organizations · Support             │
+│ Notifications · Administration     │
+└──────────────────┬──────────────────┘
+                   │ Entity / Data Access
+                   ▼
+┌─────────────────────────────────────┐
+│          Microsoft SQL Server       │
+│ Users · Content · Subscriptions     │
+│ Organizations · Invoices · Tickets  │
+└─────────────────────────────────────┘
 ```
 
-Frontend:
+The frontend and backend are maintained as separate application layers, allowing the API to serve additional clients such as future mobile applications.
 
-```powershell
+## Project Structure
+
+```text
+ashkan-nabz/
+├── backend/
+│   ├── src/
+│   │   └── Nabz.Api/
+│   └── sql/
+├── src/
+│   ├── pages/
+│   ├── services/
+│   └── ...
+├── public/
+├── package.json
+├── vite.config.js
+└── README.md
+```
+
+*The structure above is a high-level overview; individual folders may evolve as the application grows.*
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js and npm
+- .NET 8 SDK
+- Microsoft SQL Server
+- Git
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/ashkan-nabz-digital-publishing-platform.git
+cd ashkan-nabz-digital-publishing-platform
+```
+
+### 2. Configure the backend
+
+Configure the database connection and required application secrets using your local development configuration or environment variables.
+
+Do not commit production credentials, JWT signing keys, SMTP passwords, or other secrets to source control.
+
+### 3. Apply database scripts
+
+Review the SQL upgrade scripts in `backend/sql/` and execute the scripts required by your starting database version.
+
+Always back up an existing database before applying schema changes.
+
+### 4. Start the backend
+
+```bash
+dotnet restore
+dotnet build
+dotnet run --project backend/src/Nabz.Api/Nabz.Api.csproj
+```
+
+### 5. Start the frontend
+
+In a separate terminal:
+
+```bash
 npm install
 npm run dev
 ```
 
-## پیکربندی محیط
+Use the local URL printed by Vite to access the application.
 
-مقادیر نمونه در `.env.example` قرار دارند. حداقل این موارد را پیش از استقرار تنظیم کن:
+## Configuration & Security
 
-- `MSSQL_SA_PASSWORD`, `NABZ_JWT_KEY`, `NABZ_VISITOR_SALT`
-- `ZARINPAL_MERCHANT_ID`, `ZARINPAL_SANDBOX`, `ZARINPAL_CALLBACK_URL`, `NABZ_FRONTEND_RETURN_URL`
-- `SUBSCRIPTION_*_RIAL` برای قیمت طرح‌ها (مقادیر فعلی صرفاً نمونه‌اند و واحد آن‌ها ریال است)
-- `EMAIL_SMTP_*`, `EMAIL_SUPPORT_ADDRESS`, `NABZ_PUBLIC_ORIGIN`, `NABZ_PUBLIC_API_BASE_URL` و `PDF_CHROMIUM_PATH` برای ایمیل تراکنشی، دعوت سازمانی، کمپین‌ها و PDF
-- `OPENAI_*` در صورت فعال‌بودن امکانات هوش مصنوعی
+Before deploying the application:
 
-Callback پرداخت باید روی دامنه عمومی HTTPS در دسترس باشد. برای شارژ کیف پول مسیر `/api/payments/zarinpal/wallet-callback` به‌صورت خودکار از Callback پایه ساخته می‌شود.
+- Configure a secure SQL Server connection.
+- Set strong JWT signing credentials.
+- Configure SMTP credentials through environment variables or a secret manager.
+- Use HTTPS in deployed environments.
+- Restrict upload types, file sizes, and access permissions.
+- Configure persistent storage and backups for uploaded files.
+- Review CORS, authentication, authorization, and rate-limiting policies.
+- Apply database upgrade scripts in the correct version order.
 
-## مسیرهای مدیریتی
+Never publish real credentials or private user data in the repository.
 
-- `/admin` — داشبورد
-- `/admin/campaigns` — کمپین‌های ایمیلی (Admin)
-- `/admin/finance` — گزارش مالی و دفترکل (Admin)
-- `/admin/coupons` — کدهای تخفیف
+## Quality & Testing
 
-## ملاحظات مالی و عملیاتی
+The project includes application-level validation and development checks. Before a production release, run the frontend production build, backend build, automated test suites, database migration checks, and end-to-end security tests in the target environment.
 
-- مانده کیف پول از جمع تراکنش‌های دفترکل محاسبه می‌شود؛ ردیف‌های دفترکل در SQL Server با Trigger از UPDATE و DELETE محافظت شده‌اند. اصلاحات فقط با تراکنش جبرانی انجام شود.
-- پرداخت اشتراک با کیف پول در تراکنش Serializable انجام می‌شود تا برداشت تکراری یا خرج‌کردن موجودی بیش از مانده کاهش یابد.
-- ثبت «بازپرداخت به کیف پول» در پنل مدیریت، وجه را از زرین‌پال برنمی‌گرداند؛ بازپرداخت خارجی باید ابتدا جداگانه انجام و تأیید شود.
-- ارسال کمپین ایمیلی در این نسخه هم‌زمان در درخواست API اجرا می‌شود و برای فهرست‌های بسیار بزرگ بهتر است به صف پس‌زمینه منتقل شود. کمپین‌های ارسال‌شده یا ناقص برای جلوگیری از ارسال تکراری قابل ارسال مجدد نیستند.
-- فرم خبرنامه با اقدام صریح کاربر عضویت را ثبت می‌کند و ایمیل کمپین شامل لینک لغو عضویت یکتا است. سیاست حریم خصوصی و رضایت بازاریابی را برای بازار هدف بررسی کن.
-- قیمت‌های اشتراک نمونه‌اند و پیش از فروش باید بازبینی شوند.
-- پروژه از `EnsureCreated` برای دیتابیس تازه در محیط توسعه استفاده می‌کند؛ این روش جایگزین Migration برای ارتقای خودکار دیتابیس عملیاتی نیست.
+A successful source-code inspection alone should not be interpreted as proof of production readiness.
 
-## تست‌ها
+## Roadmap
 
-در این محیط، بررسی نحوی فایل‌های JS/JSX و ساختار JSON/XML/YAML انجام شده است. Build کامل .NET و اجرای تست‌های xUnit نیازمند نصب .NET 8 SDK و دسترسی به SQL Server است.
+- [x] Core publishing platform
+- [x] Subscription and entitlement workflows
+- [x] Organization workspace and member roles
+- [x] Organization invitations and invoice records
+- [x] Customer support workflows
+- [x] Mobile-oriented API foundations
+- [ ] Native Android and iOS application
+- [ ] Expanded automated integration and end-to-end tests
+- [ ] Advanced analytics and reporting
+- [ ] Further production-readiness improvements
 
+## Engineering Principles
 
+The project aims to follow these principles:
 
-## نسخه 4.3.0 — سازمان و API موبایل
+- Clean and maintainable code
+- Separation of concerns
+- Secure authentication and authorization
+- API-first integration
+- Modular and extensible architecture
+- Consistent user experience
+- Practical operational observability
 
-- پنل سازمانی در `/organization` برای مشاهده اعضا، نقش‌ها و صورتحساب‌ها اضافه شد.
-- دعوت امن سازمانی با توکن تصادفی یک‌بارنمایش و ذخیره SHA-256 هش توکن پیاده‌سازی شد؛ لینک دعوت باید توسط مالک/مدیر به گیرنده ارسال شود.
-- نقش‌های Owner، Manager و Member در سطح گروه سازمانی اعمال می‌شوند؛ ارتقای Manager فقط در اختیار مالک است.
-- صورتحساب برای سفارش‌های سازمانی پس از تأیید پرداخت سمت سرور صادر می‌شود و شماره صورتحساب یکتا دارد.
-- API موبایل نسخه 1 اکنون فهرست مقالات صفحه‌بندی‌شده، دسته‌بندی‌ها، جزئیات مقاله و وضعیت اشتراک را ارائه می‌کند؛ محتوای ویژه برای کاربر فاقد دسترسی قفل می‌ماند.
+## Current Development Status
 
-### ارتقای دیتابیس 4.3.0
+Ashkan Nabz is an actively evolving software project. Its feature set and architecture are being expanded incrementally.
 
-پس از تهیه Backup، فایل `backend/sql/upgrade-v4.3.sql` را یک‌بار روی دیتابیس موجود اجرا کنید. نقش‌های اعضای قدیمی به صورت پیش‌فرض `Member` خواهند بود.
+The repository should be treated as a development project until the complete build, automated tests, security review, database upgrade process, and deployment configuration have been validated in the intended environment.
 
-### API سازمانی
+## Author
 
-- `GET /api/organization/dashboard`
-- `POST /api/organization/invitations`
-- `POST /api/organization/invitations/accept`
-- `PATCH /api/organization/members/{memberId}/role`
-- `DELETE /api/organization/members/{memberId}`
-- `GET /api/organization/invoices` (مالک سازمان)
+**Ashkan**
 
-لینک دعوت در پاسخ API به‌صورت یک‌بارنمایش بازگردانده می‌شود و در دیتابیس فقط SHA-256 آن ذخیره می‌شود. در این نسخه ارسال خودکار ایمیل دعوت پیاده‌سازی نشده است؛ مالک یا مدیر باید لینک تولیدشده را از مسیر امن برای گیرنده ارسال کند. صدور صورتحساب برای سفارش سازمانی پرداخت‌شده در Callback تأییدشده درگاه انجام می‌شود؛ سفارش‌های رایگان/کوپنی ممکن است بدون صورتحساب خودکار باقی بمانند.
+Full-Stack Software Development
 
-### API موبایل
+## License
 
-- `GET /api/v1/mobile/stories?page=1&pageSize=20`
-- `GET /api/v1/mobile/stories/{slug}`
-- `GET /api/v1/mobile/categories`
-- `GET /api/v1/mobile/subscription` (احراز هویت لازم)
+Choose and add an appropriate license before making this repository public. Until a license is included, all rights remain reserved by the copyright holder.
 
-## نسخه 4.2.0 — عملیات و مقیاس‌پذیری
+---
 
-- ارسال کمپین‌های ایمیلی از صف پایدار دیتابیس و پردازش پس‌زمینه انجام می‌شود.
-- وضعیت هر گیرنده در `EmailCampaignDeliveries` ثبت می‌شود تا در صورت توقف پردازش، گیرندگان ارسال‌شده دوباره ایمیل دریافت نکنند.
-- یادآوری انقضای اشتراک در ۷ روز، ۱ روز و پس از انقضا به‌صورت اعلان داخل حساب ایجاد می‌شود. این قابلیت پرداخت خودکار یا برداشت دوره‌ای انجام نمی‌دهد.
-- API نسخه‌بندی‌شده موبایل در `/api/v1/mobile` شامل پروفایل و اعلان‌ها اضافه شده است.
-- پنل عملیات در `/admin/operations` وضعیت صف و ارسال ایمیل را نمایش می‌دهد.
-- شناسه هم‌بستگی درخواست در هدر `X-Correlation-ID` برمی‌گردد؛ آمادگی سرویس در `/api/health/ready` قابل بررسی است.
-
-### ارتقای دیتابیس 4.2.0
-
-پس از تهیه نسخه پشتیبان، `backend/sql/upgrade-v4.2.sql` را روی دیتابیس موجود اجرا کنید. اجرای `EnsureCreated` برای ارتقای دیتابیس‌های موجود کافی نیست.
-
-
-## نسخه 4.4.0 — مرکز پشتیبانی و گزارش سازمانی
-
-- مرکز پشتیبانی اعضا در مسیر `/support` با ثبت تیکت، دسته‌بندی، مکالمه چندمرحله‌ای و مشاهده وضعیت اضافه شد.
-- پنل کارشناسی تیکت در `/admin/support` و پنل کارشناسی تیکت در `/admin/support` و API مدیریت تیکت برای نقش Admin با فهرست، مشاهده جزئیات، پاسخ کارشناسی و تغییر وضعیت اضافه شد.
-- پاسخ کارشناس به‌صورت اعلان درون‌برنامه‌ای برای صاحب تیکت ارسال می‌شود.
-- گزارش سازمانی در `/organization` شامل ظرفیت خالی، نقش‌ها، دعوت‌های در انتظار، تعداد فاکتورها و مجموع فاکتورهای پرداخت‌شده اضافه شد.
-- فاکتور سازمانی صفحه چاپی امن دارد؛ مالک سازمان می‌تواند از گزینه «چاپ / PDF» مرورگر برای چاپ یا ذخیره PDF استفاده کند. این نسخه فایل PDF باینری سمت سرور تولید نمی‌کند.
-
-### ارتقای دیتابیس 4.4.0
-
-پس از تهیه Backup، فایل `backend/sql/upgrade-v4.4.sql` را روی دیتابیس v4.3.0 اجرا کنید. سپس Backend و Frontend نسخه 4.4.0 را مستقر کنید.
-
-### مسیرهای پشتیبانی
-
-- `GET /api/support/tickets`
-- `POST /api/support/tickets`
-- `GET /api/support/tickets/{id}`
-- `POST /api/support/tickets/{id}/messages`
-- `GET /api/admin/support/tickets?status=Open` (نقش Admin)
-- `GET /api/admin/support/tickets/{id}` (نقش Admin)
-- `POST /api/admin/support/tickets/{id}/messages` (نقش Admin)
-- `PATCH /api/admin/support/tickets/{id}/status` (نقش Admin)
-- `GET /api/organization/analytics` (مالک یا مدیر سازمان)
-- `GET /api/organization/invoices/{id}/print` (فقط مالک سازمان)
-
-### محدودیت‌های این نسخه
-
-- ارسال ایمیل دعوت سازمانی هنوز خودکار نشده و لینک دعوت همچنان باید به‌صورت امن توسط مالک/مدیر ارسال شود.
-- پیوست فایل در تیکت و پنل گرافیکی کارشناسان پشتیبانی در این مرحله ارائه نشده است؛ API کارشناسی برای اتصال پنل ادمین آماده است.
-- خروجی فاکتور در این نسخه HTML چاپ‌پذیر است و تبدیل به PDF از قابلیت چاپ مرورگر استفاده می‌کند.
-- اجرای Migration روی SQL Server و Build کامل .NET در این محیط انجام نشده است.
-"# ashkan-nabz-digital-publishing-platform" 
+<p align="center">
+  <strong>Ashkan Nabz</strong><br/>
+  Modern Publishing. Connected Experiences.
+</p>
