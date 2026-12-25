@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Private support attachments (never serve these as static files)
+backend/src/Nabz.Api/App_Data/support-attachments/

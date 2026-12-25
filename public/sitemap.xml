@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://nabz.example/</loc></url>
+  <url><loc>https://nabz.example/about</loc></url>
+  <url><loc>https://nabz.example/authors</loc></url>
+  <url><loc>https://nabz.example/search</loc></url>
+  <url><loc>https://nabz.example/category/جامعه</loc></url>
+  <url><loc>https://nabz.example/category/فرهنگ</loc></url>
+  <url><loc>https://nabz.example/category/فناوری</loc></url>
+  <url><loc>https://nabz.example/category/زندگی</loc></url>
+</urlset>
